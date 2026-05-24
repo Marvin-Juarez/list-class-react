@@ -2,9 +2,9 @@ import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import './Item.scss'
 import type { task } from '../../store/taskStore';
-import type { goal } from '../../store/goalStor';
+import type { goal } from '../../store/goalStore';
 import { useTaskStore } from '../../store/taskStore';
-import { useGoalStore } from '../../store/goalStor';
+import { useGoalStore } from '../../store/goalStore';
 import { useMenuStore } from '../../store/menuStore';
 
 const {removeTask} = useTaskStore.getState();
@@ -38,7 +38,7 @@ const handleRemove = (e: React.MouseEvent<HTMLButtonElement>) => {
           Fecha de Vencimiento
         </Card.Text>
         <Card.Text>
-          {props.dueDate}
+          {props.duedate}
         </Card.Text>
       </Card.Body>
       <Card.Body>

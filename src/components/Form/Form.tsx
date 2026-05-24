@@ -2,7 +2,7 @@ import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import './Form.scss'
 import { useTaskStore } from '../../store/taskStore';
-import { useGoalStore } from '../../store/goalStor';
+import { useGoalStore } from '../../store/goalStore';
 import { useMenuStore } from '../../store/menuStore';
 import { useRef } from 'react';
 
@@ -23,12 +23,12 @@ const addGoal = useGoalStore((state) => state.addGoal);
     e.preventDefault()
     const name = inputRefName.current?.value;
     const description = inputRefDescription.current?.value;
-    const dueDate = inputRefDueDate.current?.value;
-    if (name && description && dueDate) {
+    const duedate = inputRefDueDate.current?.value;
+    if (name && description && duedate) {
       if (isActiveInMenu === 'tasks') {
-          addTask({ id: Date.now(), name, description, dueDate });
+          addTask({ _id: Date.now().toString(), name, description, duedate });
           } else {
-          addGoal({ id: Date.now(), name, description, dueDate });
+          addGoal({ _id: Date.now().toString(), name, description, duedate });
         }
         if (onAdd) {
           onAdd()
